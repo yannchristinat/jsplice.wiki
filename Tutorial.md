@@ -69,13 +69,13 @@ Note that had we aligned our reads with Tophat, we would not have to transform i
 
 Once opened in a browser window, the result page jSplice_results.html looks like this:
 
-![Image not found](https://github.com/yannchristinat/jsplice/blob/master/img/results-all.png)
+![Image not found](img/results-all.png)
 
 A recapitulation of the parameters used to compute this file is displayed at the very top. 
 The “Avg relative log2 fold-change” is the largest difference, in terms of log2(Ctrl/KD) ratio, between two elements of an ASM. ASMs are sorted according to this value. Note that genes can contain several ASMs.
 
 Each line can be clicked to display detailed information. For instance, if one clicks on TBX3, one gets the following result:
 
-![Image not found](https://github.com/yannchristinat/jsplice/blob/master/img/results-open.png)
+![Image not found](img/results-open.png)
 
 The two elements that were used to compute the largest ratio difference are highlighted in red. Here, two exons were selected since the average, across all experiments, of their ratio difference is larger than in any other pair of elements. Based on junctions, one can deduce that the first one is a flanking exon and that the second is the cassette exon. However, the start of the second exon does not match any junction. It is thus likely to be artefact of the annotation. The real cassette exon, is probably the one just above. However, if exon annotations sound overrated, one can always re-run jSplice in junction-only mode (using the “-j” option). 
