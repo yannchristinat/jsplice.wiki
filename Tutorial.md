@@ -1,7 +1,7 @@
 # Data
 We will base our example on the dataset provided by Trapnell _et al._, which is available on the GeneExpressionOmnibus database under the accession number [GSE37703](http://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE37703). Trapnell _et al._ performed a RNA-sequencing of a HOXA1 knock-down experiment in human lung fibroblasts (Trapnell C _et al._ Differential analysis of gene regulation at transcript resolution with RNA-seq. Nat Biotechnol 2013 Jan;31(1):46-53)
 
-RNA-sequencing was performed in triplicates with paired-end reads and consequently we have the following files (renamed for clarity):
+RNA-sequencing was performed in triplicates with paired-end reads and consequently we have the following files (SRA IDs SRR493366 to SRR493371, renamed for clarity):
 * repA.ctrl.1.fq : Replicate A, scrambled siRNA, first part of paired reads
 * repA.ctrl.2.fq : Replicate A, scrambled siRNA, second part of paired reads
 * repA.kd.1.fq : Replicate A, knock-down, first part of paired reads
@@ -28,11 +28,11 @@ Junction reads are in :
 * repA.kd.SJ.out.tab
 * …
 
-One still need to convert SAM files to BAM files (it saves disk space and computation time) through the [SAMtools](http://samtools.sourceforge.net) utility 
+One still need to convert SAM files to BAM files (it saves disk space and computation time) through the [SAMtools](http://samtools.sourceforge.net) utility. At the same time, we sort the files. 
 
-`$ samtools view –b repA.ctrl.Aligned.out.sam > repA.ctrl.bam`
+`$ samtools sort -@ 4 -O BAM -o repA.ctrl.bam -T repA.ctrl repA.ctrl.Aligned.out.sam`
 
-`$ samtools view –b repA.kd.Aligned.out.sam > repA.kd.bam`
+`$ samtools sort -@ 4 -O BAM -o repA.kd.bam -T repA.ctrl repA.kd.Aligned.out.sam`
 
 STAR junction reads are not in BED format, hence we provide a small python script to convert STAR junction files to BED format. (Note that the script takes the “uniquely mapped reads” number from STAR; column 7)
 
